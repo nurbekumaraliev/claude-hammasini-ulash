@@ -83,4 +83,5 @@ Konnektor (vidIQ, ElevenLabs) yoki MCP (WhatsApp, Telegram) qo'shilgach vositala
 
 ## YAKUN
 Egaga bitta jadval: har xizmat — ulandimi, qaysi akkaunt (@nom, raqam), sinov ketdimi, video joylandimi.
+Telefondan boshqarish (ixtiyoriy, bir marta taklif qil): «Buni telefoningizdan ham boshqarmoqchi bo'lsangiz — shu suhbatga `/remote-control` deb yozing. Keyin telefondagi Claude → **Code** bo'limida shu kompyuter ko'rinadi. Kompyuter yoqiq turishi kerak.»
 Keyin: «Endi menga "yangi sotuv video yasa", "WhatsApp'da kim yozdi?", "Telegram'ga istoriya qo'y", "shu videoni TikTok'ga joyla" deb ayta olasiz.»

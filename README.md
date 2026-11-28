@@ -26,7 +26,7 @@ Bo'ldi. Qolganini Claude o'zi qiladi — faqat u so'ragan narsani bajarasiz.
 > Internet sekin bo'lsa yoki havola ochilmasa: shu sahifadagi yashil **Code → Download ZIP** tugmasi bilan zip'ni yuklab, Claude'ga tashlang va **«ornat»** deb yozing.
 
 ### 📱 Telefonda (iPhone yoki Android)
-1. **Claude** ilovasini oching → yangi suhbat.
+1. **Claude** ilovasini oching → yangi suhbat (yoki **Code** bo'limi — ikkalasida ham ishlaydi).
 2. Xuddi shu matnni yozing:
 ```
 https://github.com/nurbekumaraliev/claude-hammasini-ulash ornat
@@ -41,7 +41,11 @@ Keyin yangi video kerak bo'lsa: `https://github.com/nurbekumaraliev/claude-hamma
 | Reels / Shorts / TikTok'ga joylash | ✅ | ✅ |
 | WhatsApp status, Telegram istoriya | ✅ Claude o'zi qo'yadi | 👆 Claude tayyorlaydi, siz 2 marta bosasiz |
 
-Telefonda WhatsApp va Telegram'ni Claude o'zi boshqara olmaydi: iPhone ham, Android ham bunga ruxsat bermaydi. To'liq avtomatik kerak bo'lsa — kompyuterda o'rnating.
+Telefonda WhatsApp va Telegram'ni ulab bo'lmaydi: buning uchun doim yoqiq kompyuter kerak (telefondagi **Code** bo'limi ham telefonda emas, vaqtinchalik bulut kompyuterda ishlaydi).
+
+**Telefondan to'liq boshqarish (kompyuteringiz bo'lsa):** avval kompyuterda o'rnating, keyin kompyuterdagi suhbatga `/remote-control` deb yozing. Shundan keyin telefondagi Claude → **Code** bo'limida o'sha kompyuter ko'rinadi va WhatsApp, Telegram ham telefondan ishlaydi. Kompyuter yoqiq turishi kerak.
+
+> Telefondagi **Code** bo'limi uchun pullik Claude tarifi va GitHub'ga kirish so'raladi. Oddiy suhbatda bular shart emas.
 
 ---
 

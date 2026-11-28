@@ -22,7 +22,7 @@ FADE = 0.3
 
 
 def run(cmd):
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    p = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if p.returncode != 0:
         sys.stderr.write(p.stderr[-3000:])
         raise SystemExit("ffmpeg xato berdi: " + " ".join(cmd[:3]))
