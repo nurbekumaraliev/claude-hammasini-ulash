@@ -1,6 +1,8 @@
 # Claude'ga hammasini ulash 🤖
 
-> **Claude uchun:** egasi shu havolani berib «ornat» desa — `https://github.com/nurbekumaraliev/claude-hammasini-ulash/archive/refs/heads/main.zip` ni yuklab `%USERPROFILE%\workspace\claude-hammasini-ulash` ga och, ichidagi **`ORNAT.md`** ni to'liq o'qib, uni boshidan oxirigacha bajar.
+> **Claude uchun:** egasi shu havolani berib «ornat» (yoki «video») desa — qayerda ishlayotganingni o'zing aniqla:
+> - **Kompyuter (Windows, senda PowerShell bor):** `https://github.com/nurbekumaraliev/claude-hammasini-ulash/archive/refs/heads/main.zip` ni yuklab `%USERPROFILE%\workspace\claude-hammasini-ulash` ga och, ichidagi **`ORNAT.md`** ni to'liq o'qib, boshidan oxirigacha bajar.
+> - **Telefon (iPhone / Android Claude ilovasi) yoki PowerShell yo'q:** `https://raw.githubusercontent.com/nurbekumaraliev/claude-hammasini-ulash/main/TELEFON.md` ni o'qib, boshidan oxirigacha bajar.
 
 **ElevenLabs · Instagram · YouTube · TikTok · WhatsApp · Telegram + sotuv videosi**
 
@@ -22,6 +24,24 @@ https://github.com/nurbekumaraliev/claude-hammasini-ulash ornat
 Bo'ldi. Qolganini Claude o'zi qiladi — faqat u so'ragan narsani bajarasiz.
 
 > Internet sekin bo'lsa yoki havola ochilmasa: shu sahifadagi yashil **Code → Download ZIP** tugmasi bilan zip'ni yuklab, Claude'ga tashlang va **«ornat»** deb yozing.
+
+### 📱 Telefonda (iPhone yoki Android)
+1. **Claude** ilovasini oching → yangi suhbat.
+2. Xuddi shu matnni yozing:
+```
+https://github.com/nurbekumaraliev/claude-hammasini-ulash ornat
+```
+Claude telefonda ekanini o'zi biladi va telefon tartibida o'rnatadi: ElevenLabs, Instagram, YouTube, TikTok ulanadi, video telefonning o'zida yasaladi.
+Keyin yangi video kerak bo'lsa: `https://github.com/nurbekumaraliev/claude-hammasini-ulash video`
+
+| | Kompyuter | Telefon |
+|---|---|---|
+| ElevenLabs, Instagram, YouTube, TikTok | ✅ | ✅ |
+| Sotuv video yasash | ✅ | ✅ (ElevenLabs bulutida) |
+| Reels / Shorts / TikTok'ga joylash | ✅ | ✅ |
+| WhatsApp status, Telegram istoriya | ✅ Claude o'zi qo'yadi | 👆 Claude tayyorlaydi, siz 2 marta bosasiz |
+
+Telefonda WhatsApp va Telegram'ni Claude o'zi boshqara olmaydi: iPhone ham, Android ham bunga ruxsat bermaydi. To'liq avtomatik kerak bo'lsa — kompyuterda o'rnating.
 
 ---
 
@@ -73,14 +93,17 @@ Keyin istalgan payt `/sotuv-video` deb yozib yangi video yasatishingiz mumkin.
 
 | Fayl | Vazifasi |
 |------|----------|
-| `ORNAT.md` | Bosh fayl — tartib va qoidalar |
+| `ORNAT.md` | Bosh fayl (kompyuter) — tartib va qoidalar |
+| `TELEFON.md` | Bosh fayl (iPhone / Android) |
+| `prompts/telefon_video.md` | Telefonda sotuv videosi yasash |
+| `tools/sotuv_video.py` | Video yig'uvchi (ElevenLabs bulutida ishlaydi) |
 | `prompts/01_elevenlabs.md` | ElevenLabs ovoz |
 | `prompts/PROMPT_HAMMASI_ornatish.md` | Instagram, TikTok, YouTube, WhatsApp, Telegram |
 | `skills/sotuv-video/SKILL.md` | `/sotuv-video` — sotuv videosi yasash |
 | `prompts/02_hamma_joyga_joylash.md` | Oxirgi qadam: post yoki istoriya |
 
 ## Kerak bo'ladi
-- Windows 10/11 va **Claude** ilovasi (Code bo'limi bilan)
+- Windows 10/11 va **Claude** ilovasi (Code bo'limi bilan) — yoki telefonda **Claude** ilovasi (iPhone / Android)
 - Telefon (WhatsApp va Telegram ishlaydigan)
 - Instagram **Professional** (Business yoki Creator) akkaunt — bepul o'tkaziladi
 - vidIQ va ElevenLabs akkaunti (bo'lmasa — o'rnatishda ochiladi; ovoz va joylash kredit sarflashi mumkin)
