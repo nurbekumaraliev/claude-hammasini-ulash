@@ -1,26 +1,22 @@
 # Claude'ga hammasini ulash 🤖
 
-**GitHub · ElevenLabs · Instagram · YouTube · TikTok · WhatsApp · Telegram + sotuv videosi**
+**ElevenLabs · Instagram · YouTube · TikTok · WhatsApp · Telegram + sotuv videosi**
 
-Bu loyiha kompyuteringizdagi **Claude Code**'ni biznesingiz uchun bir martada sozlaydi. Claude o'zi GitHub'ga ulanadi, ElevenLabs ovozini qo'shadi, ijtimoiy tarmoqlaringizni ulaydi va biznesingiz uchun **20–30 soniyalik sotuv videosi** yasaydi. Oxirida videoni hamma tarmoqlarga joylashni yoki istoriya qilib qo'yishni so'raydi.
+Bu to'plam kompyuteringizdagi **Claude Code**'ni biznesingiz uchun bir martada sozlaydi. Claude o'zi ElevenLabs ovozini qo'shadi, ijtimoiy tarmoqlaringizni ulaydi va biznesingiz uchun **20–30 soniyalik sotuv videosi** yasaydi. Oxirida videoni hamma tarmoqlarga joylashni yoki istoriya qilib qo'yishni so'raydi.
 
-Siz texnikani bilishingiz shart emas.
+Siz texnikani bilishingiz shart emas. Internet havolasi yoki GitHub kerak emas.
 
 ---
 
-## Qanday o'rnatiladi (2 qadam)
+## Qanday o'rnatiladi (3 qadam)
 
-1. Kompyuteringizda **Claude** ilovasini oching → **Code** bo'limi.
-2. Shu xabarni yozing:
-
-```
-https://github.com/nurbekumaraliev/claude-hammasini-ulash ni o'qi va ORNAT.md bo'yicha ornat
-```
+1. `claude-hammasini-ulash.zip` faylini kompyuteringizga saqlang (Telegram'dan kelgan bo'lsa — o'zi `Downloads\Telegram Desktop` ga tushadi).
+2. Kompyuteringizda **Claude** ilovasini oching → **Code** bo'limi.
+3. Zip faylni (yoki ichidagi `ORNAT.md` ni) Claude'ga tashlang va **«ornat»** deb yozing.
 
 Bo'ldi. Qolganini Claude o'zi qiladi.
 
-> Yoki `ORNAT.md` faylini yuklab olib, Claude'ga **fayl qilib** tashlang va **«ornat»** deb yozing.
-> ⚠️ Fayl matnini nusxalab Telegram orqali yubormang — kod buziladi. Faqat fayl yoki havola.
+> ⚠️ Fayllarni doim **fayl qilib** yuboring. Matnini nusxalab chatga tashlamang — ichidagi kod buziladi.
 
 ---
 
@@ -42,16 +38,15 @@ Claude hech qachon parolingizni yoki kodingizni so'ramaydi va ko'rmaydi.
 
 | # | Qadam | Nima bo'ladi |
 |---|-------|--------------|
-| 1 | **GitHub** | Akkaunt ochiladi (yo'q bo'lsa) va Claude'ga ulanadi |
-| 2 | **ElevenLabs** | O'zbekcha (Akmal) va ruscha (Dilzoda) ovoz |
-| 3 | **Instagram** | vidIQ orqali ulanadi |
-| 4 | **Sotuv video** | Claude biznesingiz haqida so'raydi va video yasaydi |
-| 5 | **YouTube** | vidIQ orqali kanal ulanadi |
-| 6 | **TikTok** | vidIQ orqali ulanadi |
-| 7 | **WhatsApp** | QR kodsiz — telefon raqami orqali |
-| 8 | **Telegram** | QR kodsiz — telefon raqami orqali |
-| 9 | **Sinov** | O'zingizga sinov xabari (ruxsatingiz bilan) |
-| 10 | **Joylash** | «Hamma tarmoqqa video qo'yaymi yoki istoriya?» |
+| 1 | **ElevenLabs** | O'zbekcha (Akmal) va ruscha (Dilzoda) ovoz |
+| 2 | **Instagram** | vidIQ orqali ulanadi |
+| 3 | **Sotuv video** | Claude biznesingiz haqida so'raydi va video yasaydi |
+| 4 | **YouTube** | vidIQ orqali kanal ulanadi |
+| 5 | **TikTok** | vidIQ orqali ulanadi |
+| 6 | **WhatsApp** | QR kodsiz — telefon raqami orqali |
+| 7 | **Telegram** | QR kodsiz — telefon raqami orqali |
+| 8 | **Sinov** | O'zingizga sinov xabari (ruxsatingiz bilan) |
+| 9 | **Joylash** | «Hamma tarmoqqa video qo'yaymi yoki istoriya?» |
 
 ### Sotuv videosi uchun so'raladigan narsalar
 ```
@@ -74,11 +69,10 @@ Keyin istalgan payt `/sotuv-video` deb yozib yangi video yasatishingiz mumkin.
 | Fayl | Vazifasi |
 |------|----------|
 | `ORNAT.md` | Bosh fayl — tartib va qoidalar |
-| `prompts/01_github.md` | GitHub akkaunt + ulash |
-| `prompts/02_elevenlabs.md` | ElevenLabs ovoz |
+| `prompts/01_elevenlabs.md` | ElevenLabs ovoz |
 | `prompts/PROMPT_HAMMASI_ornatish.md` | Instagram, TikTok, YouTube, WhatsApp, Telegram |
 | `skills/sotuv-video/SKILL.md` | `/sotuv-video` — sotuv videosi yasash |
-| `prompts/03_hamma_joyga_joylash.md` | Oxirgi qadam: post yoki istoriya |
+| `prompts/02_hamma_joyga_joylash.md` | Oxirgi qadam: post yoki istoriya |
 
 ## Kerak bo'ladi
 - Windows 10/11 va **Claude** ilovasi (Code bo'limi bilan)

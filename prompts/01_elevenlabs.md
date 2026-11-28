@@ -1,4 +1,4 @@
-# 2-QADAM — ElevenLabs (ovoz)
+# 1-QADAM — ElevenLabs (ovoz)
 
 Sen Claude Code'san. Vazifa: ElevenLabs'ni Claude'ga ula — videolarga o'zbekcha va ruscha ovoz berish uchun.
 Gapir o'zbekcha, qisqa, oddiy.

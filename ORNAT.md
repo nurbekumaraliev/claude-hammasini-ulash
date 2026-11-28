@@ -1,6 +1,6 @@
 # ORNAT — Claude'ga hammasini ulash (bosh fayl)
 
-> **Egasiga:** shu faylni (yoki repo havolasini) Claude Code'ga tashlab, **«ornat»** deb yozing. Qolganini Claude qiladi.
+> **Egasiga:** `claude-hammasini-ulash` papkasini (yoki zip faylini) kompyuterga saqlang, shu `ORNAT.md` faylini Claude Code'ga tashlab, **«ornat»** deb yozing. Qolganini Claude qiladi.
 
 ---
 
@@ -25,16 +25,16 @@ Boshqa hech narsa so'rama. «Terminalga yozing», «o'rnating» DEMA.
 ---
 
 ## 0. TAYYORGARLIK
-1. **Fayllarni ol.** `%USERPROFILE%\workspace\claude-hammasini-ulash` bo'lmasa — repo zip'ini yukla va och (git shart emas):
-   ```powershell
-   $w = "$env:USERPROFILE\workspace"; New-Item -ItemType Directory -Force $w | Out-Null
-   $zip = "$w\chu.zip"
-   Invoke-WebRequest "https://github.com/nurbekumaraliev/claude-hammasini-ulash/archive/refs/heads/main.zip" -OutFile $zip -UseBasicParsing
-   Add-Type -AssemblyName System.IO.Compression.FileSystem
-   [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $w)
-   Rename-Item "$w\claude-hammasini-ulash-main" "claude-hammasini-ulash"; Remove-Item $zip
-   ```
-   Bundan keyin hamma fayllar shu papkadan o'qiladi (`<repo>` = shu papka).
+1. **Fayllarni top** (internetdan yuklama — hammasi egasining kompyuterida).
+   - `ORNAT.md` turgan papkada `prompts\` va `skills\` bo'lsa — shu papka.
+   - Bo'lmasa: `Downloads`, `Downloads\Telegram Desktop`, `Desktop` ichidan `claude-hammasini-ulash` papkasini yoki `claude-hammasini-ulash*.zip` ni qidir. Zip bo'lsa — .NET ZipFile bilan och:
+     ```powershell
+     Add-Type -AssemblyName System.IO.Compression.FileSystem
+     [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, "$env:USERPROFILE\workspace")
+     ```
+   - Topilmasa — egaga: «`claude-hammasini-ulash` zip faylini menga shu chatga tashlang» de va kut.
+   - Papka `%USERPROFILE%\workspace\claude-hammasini-ulash` da bo'lmasa — o'sha yerga nusxala (Downloads tozalansa ham ishlasin).
+   Bundan keyin hamma fayllar shu papkadan o'qiladi (`<repo>` = `%USERPROFILE%\workspace\claude-hammasini-ulash`).
 2. **Fayl butunmi?** `<repo>\prompts\PROMPT_HAMMASI_ornatish.md` ning **0-bo'limini** bajar (kod bloklari bor, `node --check` o'tadi).
 3. **Ruxsatlar.** Egaga ayt: «Claude kamroq so'rashi uchun: xabar yozadigan joyning pastidagi rejimni **Auto** (yoki "Bypass permissions") qiling. Windows "Ha/Yo'q" oynasi chiqsa — "Ha"ni bosing.» Rejimni o'zing o'zgartirma.
 4. **Holat fayli.** `%USERPROFILE%\workspace\ornatish-holati.txt` — har qadam tugagach `<qadam raqami> tayyor: <natija>` qatorini qo'sh (parol/kod yozma). Claude qayta ochilib egasi «davom ettir» desa — shu faylni o'qib, **to'xtagan joydan** davom et.
@@ -46,21 +46,20 @@ Boshqa hech narsa so'rama. «Terminalga yozing», «o'rnating» DEMA.
 
 | # | Nima | Qaysi fayl / bo'lim |
 |---|------|---------------------|
-| 1 | **GitHub** — akkaunt ochish va Claude'ga ulash | `prompts/01_github.md` |
-| 2 | **ElevenLabs** — ovoz | `prompts/02_elevenlabs.md` |
-| 3 | **Instagram** (vidIQ) | `prompts/PROMPT_HAMMASI_ornatish.md` → **A1, A2, A5** |
-| 4 | **Sotuv video yasash** | `skills/sotuv-video/SKILL.md` (pastda) |
-| 5 | **YouTube** (vidIQ) | `PROMPT_HAMMASI_ornatish.md` → **A4, A5** |
-| 6 | **TikTok** (vidIQ) | `PROMPT_HAMMASI_ornatish.md` → **A3, A5** |
-| 7 | **WhatsApp** (QR kodsiz) | `PROMPT_HAMMASI_ornatish.md` → **B** (B1–B9) |
-| 8 | **Telegram** (QR kodsiz) | `PROMPT_HAMMASI_ornatish.md` → **C** (C0–C5) |
-| 9 | **Sinov** | `PROMPT_HAMMASI_ornatish.md` → **D** |
-| 10 | **Hamma joyga video yoki istoriya?** | `prompts/03_hamma_joyga_joylash.md` |
-| 11 | **Xavfsizlik va hisobot** | `PROMPT_HAMMASI_ornatish.md` → **F, G** |
+| 1 | **ElevenLabs** — ovoz | `prompts/01_elevenlabs.md` |
+| 2 | **Instagram** (vidIQ) | `prompts/PROMPT_HAMMASI_ornatish.md` → **A1, A2, A5** |
+| 3 | **Sotuv video yasash** | `skills/sotuv-video/SKILL.md` (pastda) |
+| 4 | **YouTube** (vidIQ) | `PROMPT_HAMMASI_ornatish.md` → **A4, A5** |
+| 5 | **TikTok** (vidIQ) | `PROMPT_HAMMASI_ornatish.md` → **A3, A5** |
+| 6 | **WhatsApp** (QR kodsiz) | `PROMPT_HAMMASI_ornatish.md` → **B** (B1–B9) |
+| 7 | **Telegram** (QR kodsiz) | `PROMPT_HAMMASI_ornatish.md` → **C** (C0–C5) |
+| 8 | **Sinov** | `PROMPT_HAMMASI_ornatish.md` → **D** |
+| 9 | **Hamma joyga video yoki istoriya?** | `prompts/02_hamma_joyga_joylash.md` |
+| 10 | **Xavfsizlik va hisobot** | `PROMPT_HAMMASI_ornatish.md` → **F, G** |
 
-**Eslatma:** `PROMPT_HAMMASI_ornatish.md` ichidagi **1, 2-bo'lim qoidalari** (raqamni qayta o'qib tasdiqlash, SMS kodni so'ramaslik, «ha»siz hech narsa) 3–11-qadamlarda ham amal qiladi. Uning **3-bo'limidagi tartib** o'rniga shu jadvaldagi tartib ishlatiladi.
+**Eslatma:** `PROMPT_HAMMASI_ornatish.md` ichidagi **1, 2-bo'lim qoidalari** (raqamni qayta o'qib tasdiqlash, SMS kodni so'ramaslik, «ha»siz hech narsa) 2–10-qadamlarda ham amal qiladi. Uning **3-bo'limidagi tartib** o'rniga shu jadvaldagi tartib ishlatiladi.
 
-### 4-qadam: sotuv video
+### 3-qadam: sotuv video
 1. Skill'ni o'rnat (bir marta):
    ```powershell
    $dst = "$env:USERPROFILE\.claude\skills\sotuv-video"
@@ -68,7 +67,7 @@ Boshqa hech narsa so'rama. «Terminalga yozing», «o'rnating» DEMA.
    Copy-Item "<repo>\skills\sotuv-video\SKILL.md" $dst -Force
    ```
 2. Shu suhbatda `<repo>\skills\sotuv-video\SKILL.md` ni o'qib, **1–6 bo'limini** bajar: egasidan biznes nomi, mahsulot, narx va taklif, mijoz, muammo, afzalliklar, aloqa, rasmlarni so'ra → matn → ovoz → video.
-3. Videoni hozir JOYLAMA — 10-qadamda so'raladi.
+3. Videoni hozir JOYLAMA — 9-qadamda so'raladi.
 4. Keyin egasi istalgan payt `/sotuv-video` deb yozib yangi video yasay oladi.
 
 ### Qayta ochish kerak bo'lsa
