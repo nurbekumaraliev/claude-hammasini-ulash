@@ -1,6 +1,6 @@
 # ORNAT — Claude'ga hammasini ulash (bosh fayl)
 
-> **Egasiga:** `claude-hammasini-ulash` papkasini (yoki zip faylini) kompyuterga saqlang, shu `ORNAT.md` faylini Claude Code'ga tashlab, **«ornat»** deb yozing. Qolganini Claude qiladi.
+> **Egasiga:** Claude Code'ga havolani yozing: `https://github.com/nurbekumaraliev/claude-hammasini-ulash ornat` — bo'ldi. (Yoki zip faylni tashlab **«ornat»** deb yozing.) Qolganini Claude qiladi.
 
 ---
 
@@ -25,14 +25,18 @@ Boshqa hech narsa so'rama. «Terminalga yozing», «o'rnating» DEMA.
 ---
 
 ## 0. TAYYORGARLIK
-1. **Fayllarni top** (internetdan yuklama — hammasi egasining kompyuterida).
-   - `ORNAT.md` turgan papkada `prompts\` va `skills\` bo'lsa — shu papka.
-   - Bo'lmasa: `Downloads`, `Downloads\Telegram Desktop`, `Desktop` ichidan `claude-hammasini-ulash` papkasini yoki `claude-hammasini-ulash*.zip` ni qidir. Zip bo'lsa — .NET ZipFile bilan och:
+1. **Fayllarni ol.**
+   - **Egasi havola bergan bo'lsa** (yoki fayllar kompyuterda topilmasa) — GitHub'dan zip qilib yukla va och (git shart emas):
      ```powershell
+     $w = "$env:USERPROFILE\workspace"; New-Item -ItemType Directory -Force $w | Out-Null
+     $zip = "$w\chu.zip"
+     Invoke-WebRequest "https://github.com/nurbekumaraliev/claude-hammasini-ulash/archive/refs/heads/main.zip" -OutFile $zip -UseBasicParsing
+     if (Test-Path "$w\claude-hammasini-ulash") { Rename-Item "$w\claude-hammasini-ulash" ("claude-hammasini-ulash-eski-" + (Get-Date -Format yyyyMMddHHmmss)) }
      Add-Type -AssemblyName System.IO.Compression.FileSystem
-     [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, "$env:USERPROFILE\workspace")
+     [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $w)
+     Rename-Item "$w\claude-hammasini-ulash-main" "claude-hammasini-ulash"; Remove-Item $zip -Confirm:$false
      ```
-   - Topilmasa — egaga: «`claude-hammasini-ulash` zip faylini menga shu chatga tashlang» de va kut.
+   - **Egasi zip yoki `ORNAT.md` faylini tashlagan bo'lsa:** `ORNAT.md` turgan papkada `prompts\` va `skills\` bo'lsa — shu papka. Bo'lmasa `Downloads`, `Downloads\Telegram Desktop`, `Desktop` ichidan `claude-hammasini-ulash*.zip` ni qidirib, .NET ZipFile bilan `%USERPROFILE%\workspace` ga och. Topilmasa — yuqoridagi havoladan yukla.
    - Papka `%USERPROFILE%\workspace\claude-hammasini-ulash` da bo'lmasa — o'sha yerga nusxala (Downloads tozalansa ham ishlasin).
    Bundan keyin hamma fayllar shu papkadan o'qiladi (`<repo>` = `%USERPROFILE%\workspace\claude-hammasini-ulash`).
 2. **Fayl butunmi?** `<repo>\prompts\PROMPT_HAMMASI_ornatish.md` ning **0-bo'limini** bajar (kod bloklari bor, `node --check` o'tadi).
