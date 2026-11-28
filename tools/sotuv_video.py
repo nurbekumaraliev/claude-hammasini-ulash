@@ -2,7 +2,8 @@
 """Sotuv videosi yig'uvchi (telefon versiyasi uchun, ElevenLabs sandbox'da ishlaydi).
 
 Kirish papkasi (birinchi argument, odatda /workspace/in):
-  - rasmlar: *.jpg *.jpeg *.png *.webp (nom tartibida)
+  - rasmlar: ovoz va .json bo'lmagan hamma fayl, nom tartibida (JPG, PNG, WebP,
+    iPhone HEIC; kengaytma muhim emas — ichiga qarab aniqlanadi, EXIF bo'yicha tik qilinadi)
   - ovoz: birinchi *.mp3 / *.wav / *.m4a fayli
   - matn.json: {"biznes": "...", "ilgak": "...", "narx": "...", "aloqa": "...",
                 "matn": "to'liq ssenariy (so'zlar vaqti bo'lmasa kerak)"}
@@ -10,7 +11,6 @@ Kirish papkasi (birinchi argument, odatda /workspace/in):
 Chiqish: ikkinchi argument papkasiga sotuv.mp4 (1080x1920, 30 fps, H.264 + AAC).
 Faqat ffmpeg, ffprobe va python3 kerak. Internet kerak emas.
 """
-import glob
 import json
 import os
 import shutil
@@ -19,6 +19,9 @@ import sys
 
 W, H, FPS = 1080, 1920, 30
 FADE = 0.3
+AUDIO_EXT = (".mp3", ".wav", ".m4a", ".aac", ".ogg")
+SKIP_EXT = (".json", ".py", ".txt", ".ass", ".mp4", ".mov", ".srt")
+HEIF_BRANDS = (b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1", b"avif")
 
 
 def run(cmd):
@@ -33,6 +36,59 @@ def duration(path):
     out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                "-of", "default=nw=1:nk=1", path])
     return float(out.strip())
+
+
+def quiet(cmd):
+    return subprocess.run(cmd, capture_output=True, stdin=subprocess.DEVNULL).returncode == 0
+
+
+def probe_size(path):
+    p = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                        "-show_entries", "stream=width,height", "-of", "csv=p=0", path],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    try:
+        w, h = [int(v) for v in p.stdout.strip().splitlines()[0].split(",")[:2]]
+        return (w, h) if w > 1 and h > 1 else None
+    except (IndexError, ValueError):
+        return None
+
+
+def is_heif(path):
+    try:
+        with open(path, "rb") as f:
+            head = f.read(12)
+    except OSError:
+        return False
+    return head[4:8] == b"ftyp" and head[8:12] in HEIF_BRANDS
+
+
+def prepare_image(path, tmp, idx):
+    """Telefon rasmini tayyorlaydi: HEIC -> JPEG, EXIF bo'yicha tik qiladi, juda kattasini kichraytiradi.
+    (yo'l, eni, bo'yi) qaytaradi; o'qib bo'lmasa None."""
+    out = os.path.join(tmp, f"rasm_{idx:02d}.jpg")
+    done = False
+    if is_heif(path):
+        if shutil.which("vips"):
+            done = quiet(["vips", "autorot", path, out]) or quiet(["vips", "copy", path, out])
+        if not done:
+            done = quiet(["ffmpeg", "-y", "-v", "error", "-i", path, "-frames:v", "1", out])
+        if not done:
+            return None
+    else:
+        try:
+            from PIL import Image, ImageOps
+            with Image.open(path) as im:
+                im = ImageOps.exif_transpose(im)
+                im.thumbnail((3000, 3000))
+                im.convert("RGB").save(out, "JPEG", quality=92)
+            done = True
+        except Exception:
+            done = bool(shutil.which("vips")) and quiet(["vips", "autorot", path, out])
+    use = out if done and os.path.exists(out) else path
+    size = probe_size(use)
+    if not size and use != path:
+        use, size = path, probe_size(path)
+    return (use, size[0], size[1]) if size else None
 
 
 def find_font():
@@ -155,11 +211,20 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     files = sorted(set(os.path.join(src, f) for f in os.listdir(src)))
-    imgs = [p for p in files if p.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))]
-    auds = [p for p in files if p.lower().endswith((".mp3", ".wav", ".m4a", ".aac", ".ogg"))]
+    auds = [p for p in files if p.lower().endswith(AUDIO_EXT)]
     if not auds:
         raise SystemExit("Ovoz fayli topilmadi")
     audio = auds[0]
+    imgs, skipped = [], []
+    for p in files:
+        if os.path.isdir(p) or p.lower().endswith(AUDIO_EXT + SKIP_EXT):
+            continue
+        ready = prepare_image(p, tmp, len(imgs))
+        if ready:
+            imgs.append(ready)
+        else:
+            skipped.append(os.path.basename(p))
+            sys.stderr.write("Rasm o'qilmadi, o'tkazib yuborildi: " + os.path.basename(p) + "\n")
     info = {}
     if os.path.exists(os.path.join(src, "matn.json")):
         info = json.load(open(os.path.join(src, "matn.json"), encoding="utf-8"))
@@ -185,10 +250,7 @@ def main():
     for i in range(n):
         c = os.path.join(tmp, f"k{i:02d}.mp4")
         if imgs:
-            img = imgs[i % len(imgs)]
-            iw, ih = [int(v) for v in run(["ffprobe", "-v", "error", "-select_streams", "v:0",
-                                           "-show_entries", "stream=width,height", "-of", "csv=p=0",
-                                           img]).strip().split(",")[:2]]
+            img, iw, ih = imgs[i % len(imgs)]
             k = min(W / iw, H / ih)
             fw, fh = int(iw * k) // 2 * 2, int(ih * k) // 2 * 2
             z =["min(1+0.0012*on,1.18)", "max(1.18-0.0012*on,1)"][i % 2]
@@ -239,7 +301,8 @@ def main():
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", final])
     print(json.dumps({"fayl": final, "soniya": round(duration(final), 2),
-                      "kadr": len(clips), "rasm": len(imgs), "shrift": font}, ensure_ascii=False))
+                      "kadr": len(clips), "rasm": len(imgs), "oqilmadi": skipped,
+                      "shrift": font}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

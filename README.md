@@ -1,8 +1,8 @@
 # Claude'ga hammasini ulash 🤖
 
-> **Claude uchun:** egasi shu havolani berib «ornat» (yoki «video») desa — qayerda ishlayotganingni o'zing aniqla:
+> **Claude uchun:** egasi shu havolani berib «ornat» (yoki «video», «joyla») desa — qayerda ishlayotganingni o'zing aniqla:
 > - **Kompyuter (Windows, senda PowerShell bor):** `https://github.com/nurbekumaraliev/claude-hammasini-ulash/archive/refs/heads/main.zip` ni yuklab `%USERPROFILE%\workspace\claude-hammasini-ulash` ga och, ichidagi **`ORNAT.md`** ni to'liq o'qib, boshidan oxirigacha bajar.
-> - **Telefon (iPhone / Android Claude ilovasi) yoki PowerShell yo'q:** `https://raw.githubusercontent.com/nurbekumaraliev/claude-hammasini-ulash/main/TELEFON.md` ni o'qib, boshidan oxirigacha bajar.
+> - **Telefon (iPhone / Android Claude ilovasi — oddiy suhbat yoki Code bo'limidagi Linux terminal) yoki PowerShell yo'q:** `https://raw.githubusercontent.com/nurbekumaraliev/claude-hammasini-ulash/main/TELEFON.md` ni o'qib, boshidan oxirigacha bajar.
 
 **ElevenLabs · Instagram · YouTube · TikTok · WhatsApp · Telegram + sotuv videosi**
 
