@@ -46,6 +46,7 @@ Repodagi boshqa fayllar (`ORNAT.md`, `prompts/PROMPT_HAMMASI_ornatish.md`, `prom
 - Kredit sarflaydigan ishdan oldin (ovoz, video yig'ish) taxminiy narxini ayt va «ha» ol.
 - Bir qadam ishlamasa — oddiy so'z bilan ayt va «Qayta urinaymi yoki keyingisiga o'taymi?» de.
 - Bu faylda vositalar qisqa nomi bilan yozilgan (`vidiq_…`, `creative_…`). Vosita darrov ko'rinmasa — avval vositalar qidiruvi bilan qidir; baribir yo'q bo'lsa, shu qadamdagi zaxira yo'lni bajar yoki egaga ayt. Yo'q vositani o'ylab topma.
+- Akkaunt ulaydigan vositani (`vidiq_social_account_connect`, `vidiq_connect_youtube_channel`) chaqirishdan oldin har safar egadan so'ra: «TikTok'ni ulaymi?» — va «ha» ol. Egasi o'zi aytmagan ulashni Claude'ning xavfsizlik tekshiruvi to'xtatadi (haqiqiy sinovda shunday bo'ldi). To'xtatilsa: «Menga "TikTok'ni ula" deb yozing» de.
 - Egaga beriladigan havolalarni o'zing ochma. Havola Claude ichida ochilib, kirish ishlamasa: «Havolani bosib turing → **Brauzerda ochish** (Safari / Chrome).»
 
 ## Qayta boshlansa
